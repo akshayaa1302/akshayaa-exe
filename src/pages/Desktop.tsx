@@ -1,41 +1,93 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Monitor, ArrowUpRight } from 'lucide-react'
-import { navigation } from '../data/navigation'
+import PixelIcon from '../components/desktop/PixelIcon'
+import RetroWindow from '../components/desktop/RetroWindow'
+import Taskbar from '../components/desktop/Taskbar'
+import WindowContent, { shortcuts, WelcomeContent, windowTitle } from '../components/desktop/WindowContent'
+import useDesktopWindows from '../hooks/useDesktopWindows'
+import type { WorkspaceSize } from '../types/desktop'
+import '../styles/desktop.css'
 
-// Temporary homepage to test the design system before the retro desktop phase.
+const smallScreen = '(max-width: 899px), (max-height: 579px)'
+
 export default function Desktop() {
-  return (
-    <main className="min-h-screen bg-cream px-6 py-12 text-forest sm:py-20">
-      <div className="mx-auto max-w-5xl">
-        <section className="mb-12">
-          <div className="mb-6 flex items-center gap-3 font-pixel text-sm">
-            <Monitor size={20} aria-hidden="true" /> SYSTEM ONLINE
-          </div>
-          <h1 className="font-editorial text-[clamp(2.8rem,10vw,8rem)] leading-none">akshayaa.exe</h1>
-          <p className="mt-5 font-handwritten text-3xl sm:text-4xl">A little world of my own.</p>
-          <p className="mt-6 max-w-lg text-sm leading-relaxed sm:text-base">
-            Hi, I'm Akshayaa! A final-year Information Technology student at Singapore Polytechnic,
-            exploring the little intersections between technology, creativity and life.
-          </p>
-        </section>
+  const workspaceRef = useRef<HTMLDivElement>(null)
+  const [workspace, setWorkspace] = useState<WorkspaceSize>({ width: 0, height: 0 })
+  const [mobile, setMobile] = useState(() => window.matchMedia(smallScreen).matches)
+  const [mobileNote, setMobileNote] = useState(false)
+  const manager = useDesktopWindows(workspace)
 
-        <nav aria-label="Portfolio shortcuts" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {navigation.map((item) => {
-            const Icon = item.icon
-            return (
-              <Link key={item.path} to={item.path}
-                className="group border border-sage bg-white/20 p-6 transition-colors hover:bg-sage/25">
-                <div className="mb-5 flex items-center justify-between">
-                  <Icon size={28} strokeWidth={1.5} aria-hidden="true" />
-                  <ArrowUpRight size={18} aria-hidden="true" className="transition-transform group-hover:-translate-y-1" />
-                </div>
-                <h2 className="font-editorial text-3xl font-semibold">{item.label}</h2>
-                <p className="mt-2 text-sm">{item.description}</p>
-              </Link>
-            )
-          })}
+  useEffect(() => {
+    const media = window.matchMedia(smallScreen)
+    const update = () => setMobile(media.matches)
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
+
+  useEffect(() => {
+    const area = workspaceRef.current
+    if (!area || mobile) return
+    const measure = () => setWorkspace({ width: area.clientWidth, height: area.clientHeight })
+    const observer = new ResizeObserver(measure)
+    observer.observe(area)
+    measure()
+    return () => observer.disconnect()
+  }, [mobile])
+
+  if (mobile) return (
+    <main className="mobile-launcher">
+      <header className="mobile-launcher-top"><PixelIcon name="start"/><span>akshayaa.exe</span></header>
+      <section className="mobile-welcome">
+        <WelcomeContent/>
+      </section>
+      <nav className="mobile-shortcuts" aria-label="Portfolio applications">
+        {shortcuts.map(item => item.id === 'notes' ? (
+          <button key={item.id} type="button" aria-expanded={mobileNote} aria-controls="mobile-note"
+            onClick={() => setMobileNote(value => !value)}>
+            <PixelIcon name={item.id}/><span>{item.label}</span>
+          </button>
+        ) : (
+          <Link key={item.id} to={item.path}><PixelIcon name={item.id}/><span>{item.label}</span></Link>
+        ))}
+      </nav>
+      {mobileNote && <aside className="mobile-note" id="mobile-note"><WindowContent id="notes"/></aside>}
+    </main>
+  )
+
+  return (
+    <main className="retro-desktop" aria-label="Akshayaa's desktop">
+      <div className="desktop-workspace" ref={workspaceRef}>
+        <div className="wallpaper-mark" aria-hidden="true">
+          <span>akshayaa.exe</span>
+          <i>retro on the outside,<br/>scrapbook at heart.</i>
+        </div>
+        <nav className="desktop-shortcuts" aria-label="Desktop shortcuts">
+          {shortcuts.map(item => (
+            <button type="button" key={item.id} onClick={() => manager.open(item.id)}>
+              <PixelIcon name={item.id}/><span>{item.label}</span>
+            </button>
+          ))}
+          <button type="button" onClick={() => manager.open('welcome')}>
+            <PixelIcon name="welcome"/><span>Welcome</span>
+          </button>
         </nav>
+        <button className="desktop-paper-note" type="button" onClick={() => manager.open('notes')}>
+          <span>little reminder ♡</span>
+          <strong>Keep creating.<br/>Keep growing.</strong>
+        </button>
+        {manager.windows.map((item, index) => (
+          <RetroWindow key={item.id} window={item} workspace={workspace}
+            title={windowTitle(item.id)} active={manager.activeId === item.id} stack={index}
+            onFocus={() => manager.focus(item.id)}
+            onClose={() => manager.close(item.id)}
+            onMinimize={() => manager.minimize(item.id)}
+            onMaximize={() => manager.maximize(item.id)}
+            onBounds={bounds => manager.setBounds(item.id, bounds)}>
+            <WindowContent id={item.id}/>
+          </RetroWindow>
+        ))}
       </div>
+      <Taskbar windows={manager.windows} activeId={manager.activeId} onOpen={manager.open} onTask={manager.toggleTask}/>
     </main>
   )
 }
