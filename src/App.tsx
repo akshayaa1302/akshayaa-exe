@@ -4,6 +4,7 @@ import PageLayout from './layouts/PageLayout'
 import Desktop from './pages/Desktop'
 import About from './pages/About'
 import Projects from './pages/Projects'
+import ProjectDetail from './pages/ProjectDetail'
 import Experience from './pages/Experience'
 import Life from './pages/Life'
 import Skills from './pages/Skills'
@@ -38,6 +39,7 @@ export default function App() {
         <Route element={<PageLayout />}>
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:projectId" element={<ProjectDetail />} />
           <Route path="/experience" element={<Experience />} />
           <Route path="/life" element={<Life />} />
           <Route path="/skills" element={<Skills />} />

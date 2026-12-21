@@ -1,0 +1,188 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap");
+/* Only the About page uses these styles. Phase 2/3 stay untouched. */
+.about-editorial {
+  --paper: #f2eee3;
+  --ink: #25483c;
+  --paper-edge: #c4a477;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Caveat", cursive;
+  color: var(--ink);
+  line-height: 1.55;
+  position: relative;
+  isolation: isolate;
+}
+.about-editorial::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -28px -12px;
+  pointer-events: none;
+  background-color: var(--paper);
+  background-image: radial-gradient(#25483c13 .5px, transparent .7px), radial-gradient(#84724b14 .6px, transparent .8px);
+  background-size: 5px 7px, 9px 11px;
+  background-position: 0 0, 4px 3px;
+  opacity: .65;
+}
+.about-editorial h1, .about-editorial h2, .about-editorial h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.045em; line-height: .99; margin: 0; }
+.about-editorial em { font-style: italic; font-weight: 500; }
+.about-editorial p { margin: 0; }
+.about-editorial .about-handwritten { font: 500 clamp(24px, 3vw, 34px)/1.05 var(--script); }
+.about-editorial .about-kicker { text-transform: uppercase; font-size: 12px; letter-spacing: .16em; font-weight: 600; margin-bottom: 25px; }
+
+.about-opening { display: grid; grid-template-columns: 1.06fr 1fr; gap: clamp(42px, 7vw, 100px); padding: 32px 0 82px; align-items: start; }
+.about-headline h1 { font-size: clamp(59px, 6.6vw, 104px); max-width: 9ch; }
+.about-intro { padding-top: 12px; }
+.about-intro h2 { clear: both; font-size: clamp(40px, 4vw, 61px); margin-bottom: 16px; }
+.about-intro > p { font-size: clamp(15px, 1.4vw, 19px); line-height: 1.7; margin-bottom: 14px; }
+.about-portrait { width: clamp(165px, 19vw, 245px); margin: 8px 14px 36px auto !important; transform: rotate(5deg); }
+.about-portrait .scrap-photo-image { aspect-ratio: 4/4.7; background: #c7d0b9; }
+.education-lines { margin-top: 28px; }
+.education-lines div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid #25483c65; padding: 13px 0; font-size: 14px; }
+.education-lines dt { font-weight: 500; }
+.education-lines dd { text-align: right; }
+.about-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.about-actions a { display: inline-flex; gap: 9px; align-items: center; border: 1px solid var(--ink); padding: 12px 18px; font-size: 14px; }
+.about-actions a:hover { background: var(--ink); color: var(--paper); }
+
+.about-collage { position: relative; width: min(100%, 420px); height: clamp(210px, 28vw, 340px); margin-top: -3px; margin-left: 5%; isolation: isolate; }
+.collage-sun { position: absolute; width: 42%; aspect-ratio: 1; top: 1%; left: 34%; border-radius: 50%; background: radial-gradient(circle at 25% 25%, #e2bf87, #ab7646 95%); box-shadow: inset 4px 4px 8px #704d3430; }
+.collage-paper { position: absolute; width: 74%; height: 58%; bottom: 1%; left: 8%; background: #788e76; transform: rotate(-7deg); clip-path: polygon(0 5%, 7% 1%, 17% 4%, 22% 0, 35% 5%, 48% 1%, 76% 4%, 96% 0, 99% 22%, 97% 47%, 100% 65%, 96% 98%, 81% 95%, 65% 100%, 53% 96%, 39% 100%, 19% 95%, 3% 98%, 0 70%, 3% 32%); background-image: repeating-linear-gradient(114deg,#f2eee31b 0 2px,transparent 2px 8px); }
+.collage-grid { position: absolute; width: 40%; height: 34%; bottom: 5%; left: 53%; transform: rotate(12deg); background: #e9decb; background-image: linear-gradient(90deg,#8e8d7530 1px,transparent 1px),linear-gradient(#8e8d7530 1px,transparent 1px); background-size: 13px 13px; box-shadow: 3px 5px 8px #463d2a30; }
+.collage-note { position: absolute; bottom: 13%; right: 5%; transform: rotate(8deg); font: 600 clamp(23px, 3vw, 36px)/.95 var(--script); color: #25483c; text-align: center; }
+.paper-botanical { position: absolute; width: 122px; height: 220px; transform: rotate(-25deg); pointer-events: none; }
+.about-collage .paper-botanical { left: 4%; bottom: 7%; height: 80%; width: 31%; }
+.botanical-stem { position: absolute; top: 2%; bottom: 0; width: 2px; left: 50%; background: #3e5640; transform: rotate(4deg); }
+.botanical-leaf { position: absolute; width: 49%; height: 20%; border-radius: 90% 5% 85% 8%; background: linear-gradient(35deg,#334a3b 47%,#53674d 49% 51%,#435941 53%); left: 6%; transform: rotate(20deg); box-shadow: 1px 2px 2px #46523c28; }
+.botanical-leaf:nth-of-type(odd) { left: 49%; transform: scaleX(-1) rotate(20deg); background: linear-gradient(35deg,#52674e 47%,#798971 49% 51%,#536c52 53%); }
+.leaf-1 { top: 1%; }.leaf-2 { top: 10%; }.leaf-3 { top: 21%; }.leaf-4 { top: 31%; }.leaf-5 { top: 41%; }.leaf-6 { top: 52%; }.leaf-7 { top: 62%; }.leaf-8 { top: 73%; }
+.about-collage::after { content: ''; position: absolute; left: 25%; bottom: 10%; width: 25%; height: 20px; background: #c9a1a6b0; transform: rotate(-10deg); }
+
+.scrap-photo { margin: 0; padding: 8px 8px 7px; position: relative; background: #fffdf3; box-shadow: 2px 4px 8px #51462f40, 0 0 0 1px #9f8b6640; min-width: 0; }
+.scrap-photo-taped::before { content: ""; position: absolute; z-index: 2; width: 43%; height: 22px; left: 28%; top: -11px; background: #d5c69ba6; transform: rotate(-7deg); clip-path: polygon(0 4%,100% 0,97% 10%,100% 20%,97% 30%,100% 40%,97% 50%,100% 60%,97% 70%,100% 80%,97% 90%,100% 100%,0 96%,3% 85%,0 74%,3% 64%,0 53%,3% 42%,0 31%,3% 20%,0 11%); }
+.scrap-photo-image { aspect-ratio: 4/3.2; overflow: hidden; background: #d4d9c9; border: 1px solid #7e92755c; }
+.scrap-photo-image img { width: 100%; height: 100%; object-fit: cover; }
+.scrap-photo-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 8px; gap: 7px; color: #25483c; background: linear-gradient(145deg,#ffffff30,transparent 70%), repeating-linear-gradient(135deg,#ffffff19 0 1px,transparent 1px 6px); }
+.scrap-photo-placeholder span { font-size: 11px; }
+.scrap-photo figcaption { font: 500 clamp(17px, 2vw, 24px)/1.15 var(--script); text-align: center; padding: 8px 1px 1px; }
+.tilt-left { transform: rotate(-3deg); }
+.tilt-right { transform: rotate(3deg); }
+
+.about-section-lead { display: flex; align-items: end; justify-content: space-between; gap: 20px; border-top: 1px solid #25483c40; padding: 45px 0 30px; }
+.about-section-lead h2, .about-life-heading h2, .learning-heading h2 { font-size: clamp(48px, 6.3vw, 84px); }
+.about-section-lead .about-handwritten, .learning-heading .about-handwritten { margin-bottom: 8px; color: #52674e; }
+.about-section-lead > p { font-size: 15px; max-width: 23ch; margin-bottom: 4px; }
+
+.notebook {
+  display: grid; grid-template-columns: 1fr 1fr;
+  position: relative; border-radius: 20px 20px 24px 24px;
+  padding: 13px 13px 18px;
+  background: #8c785c;
+  background-image: repeating-linear-gradient(90deg,#f2eee314 0 1px,transparent 1px 4px);
+  box-shadow: 0 13px 16px #4d412e35, 0 3px 3px #4d412e5a;
+  min-height: 600px;
+}
+.notebook::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 15px; width: 19px; pointer-events: none; transform: translateX(-50%); background: linear-gradient(90deg, transparent,#3e332b24 43%,#3e332b6a 50%,#f9f4dc35 65%,transparent); }
+.notebook-page { min-width: 0; position: relative; background-color: #eee4ce; padding: 32px clamp(20px,3vw,42px); background-image: radial-gradient(#8e785920 .5px,transparent .7px); background-size: 4px 5px; }
+.notebook-left { border-radius: 14px 1px 1px 14px; box-shadow: inset 3px 0 7px #8c785c32, inset -6px 0 17px #6c5b4340, 0 4px #d8c9a8, 0 7px #a89b80; }
+.notebook-right { border-radius: 1px 14px 14px 1px; box-shadow: inset -4px 0 9px #8c785c25, inset 6px 0 16px #6c5b4340, 0 4px #d8c9a8, 0 7px #a89b80; display: flex; flex-direction: column; justify-content: space-between; }
+.notebook-page-label { display: block; font: 600 22px/1 var(--script); margin-bottom: 24px; }
+.notebook-entry { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.04fr); align-items: center; gap: clamp(12px,2vw,23px); }
+.second-entry { margin-top: 40px; align-items: start; }
+.second-entry .scrap-photo-image { aspect-ratio: 3/4; background: #d9c4c8; }
+.entry-copy { min-width: 0; }
+.paper-highlight { display: inline-block; background: #d1c29c; padding: 1px 7px; font: 600 13px/1.5 "DM Sans",sans-serif; }
+.rose-highlight { background: #c9a1a6a8; }
+.lilac-highlight { background: #b7a9caa8; }
+.entry-copy h3 { font-size: clamp(26px, 3vw, 38px); margin-top: 7px; margin-bottom: 7px; }
+.entry-copy p { font: 500 clamp(22px, 2.1vw, 27px)/1.16 var(--script); }
+.notebook-margin-note { font: 500 22px/1.1 var(--script); transform: rotate(-3deg); margin-top: 25px !important; }
+.notebook-final-year { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); align-items: center; gap: clamp(15px, 2vw, 24px); margin-top: 18px; }
+.notebook-final-year .scrap-photo-image { background: #c8c6db; aspect-ratio: 3/4; }
+.notebook-pocket { min-height: 185px; padding: 36px 20px 24px; margin: 35px 4px 6px; transform: rotate(-3deg); position: relative; background: #dcc8a6; box-shadow: 1px 4px 5px #51462f25; border: 1px solid #af936e73; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.notebook-pocket > .paper-botanical { right: 0; bottom: 7px; height: 140px; width: 75px; transform: rotate(25deg); opacity: .85; }
+.notebook-pocket > p, .notebook-pocket > a { z-index: 1; max-width: 78%; }
+.notebook-pocket .about-handwritten { font-size: 30px; margin-bottom: 12px; }
+.about-text-link { display: inline-flex; align-items: center; gap: 7px; font: 600 14px/1.3 "DM Sans",sans-serif; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.about-text-link:hover { text-decoration-thickness: 2px; }
+
+.about-life { padding: 94px 0 76px; }
+.about-life-heading { display: grid; grid-template-columns: 1.15fr .65fr; align-items: end; gap: 26px; margin-bottom: 35px; }
+.about-life-heading p { max-width: 29ch; }
+.life-collage { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(24px,4vw,54px); padding: 23px 6px 38px; }
+.life-cutout { min-width: 0; position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+.life-cutout-2 { margin-top: 49px; }
+.life-cutout-3 { margin-top: 12px; }
+.life-cutout .scrap-photo { width: 87%; align-self: center; z-index: 1; }
+.life-cutout-1 .scrap-photo-image { background: #d5b7b9; }
+.life-cutout-2 .scrap-photo-image { background: #c8d2bc; }
+.life-cutout-3 .scrap-photo-image { background: #cfc3dc; }
+.life-copy { width: 100%; padding: 29px 17px 18px; margin-top: -5px; background: #e6dcc6; transform: rotate(1deg); clip-path: polygon(0 0,99% 1%,100% 97%,82% 99%,67% 97%,49% 100%,30% 98%,13% 100%,1% 97%); }
+.life-cutout-2 .life-copy { transform: rotate(-2deg); background: #e1e5d5; }
+.life-cutout-3 .life-copy { background: #e7d7d9; }
+.life-copy h3 { font-size: 34px; margin-bottom: 4px; }
+.life-copy .life-role { font: 600 13px/1.5 "DM Sans",sans-serif; margin-bottom: 10px; }
+.life-copy > p:last-child { font: 500 23px/1.15 var(--script); }
+
+.about-learning { display: grid; grid-template-columns: 1fr 1fr; gap: 23px 65px; border-top: 1px solid #25483c40; border-bottom: 1px solid #25483c40; padding: 64px 0; }
+.learning-heading h2 { margin-bottom: 18px; }
+.learning-heading > p:last-child { max-width: 32ch; }
+.skills-list > div { border-bottom: 1px solid #25483c4d; padding: 10px 0 15px; }
+.skills-list > div:first-child { padding-top: 0; }
+.skills-list dt { font: 600 26px/1.1 var(--serif); margin-bottom: 5px; }
+.skills-list dd { font-size: 15px; }
+.about-learning > a { align-self: start; justify-self: start; }
+
+.about-next { margin: 80px auto 50px; max-width: 720px; position: relative; padding: 18px 36px 25px; }
+.next-paper { background: #e8ddc6; position: relative; transform: rotate(-1.5deg); box-shadow: 3px 5px 8px #51462f25; padding: clamp(24px,4vw,52px); }
+.next-paper::before { content: ''; position: absolute; width: 95px; height: 25px; top: -11px; left: 42%; background: #c9a1a6a0; transform: rotate(5deg); }
+.next-paper h2 { font-size: clamp(47px,5.5vw,76px); margin: 18px 0; }
+.next-paper > p:not(.about-handwritten) { font-size: 17px; max-width: 40ch; line-height: 1.6; }
+.next-paper .about-handwritten { margin: 20px 0; }
+.about-next > .paper-botanical { right: 3px; bottom: 0; transform: rotate(32deg); height: 180px; width: 90px; }
+
+@media(max-width: 900px) {
+  .about-opening { gap: 35px; }
+  .about-headline h1 { font-size: clamp(53px,7.5vw,75px); }
+  .notebook { min-height: 0; }
+  .notebook-page { padding: 25px 18px; }
+  .entry-copy p { font-size: 21px; }
+  .notebook-entry, .notebook-final-year { gap: 10px; }
+  .notebook-pocket{ padding: 25px 14px; }
+}
+@media(max-width: 680px) {
+  .about-opening { display: block; padding-top: 12px; padding-bottom: 55px; }
+  .about-headline h1 { font-size: clamp(56px,12.5vw,80px); max-width: 10ch; }
+  .about-collage { margin-top: 10px; height: 230px; }
+  .about-intro { padding-top: 15px; }
+  .about-portrait { width: 173px; margin: 10px auto 32px !important; }
+  .about-intro h2 { font-size: 46px; }
+  .education-lines div { flex-wrap: wrap; }
+  .education-lines dd { text-align: left; }
+  .about-section-lead { display: block; padding-top: 36px; }
+  .about-section-lead h2,.about-life-heading h2,.learning-heading h2 { font-size: clamp(43px,10vw,65px); }
+  .about-section-lead > p { margin-top: 12px; max-width: none; }
+  .notebook { grid-template-columns: 1fr; padding: 9px 9px 15px; gap: 12px; }
+  .notebook::after { display: none; }
+  .notebook-left,.notebook-right { border-radius: 10px; }
+  .notebook-page { padding: 25px 20px; }
+  .notebook-entry,.notebook-final-year { gap: 14px; }
+  .entry-copy h3 { font-size: 30px; }
+  .entry-copy p { font-size: clamp(21px, 5.5vw, 25px); }
+  .notebook-pocket { margin-top: 28px; }
+  .about-life { padding: 65px 0 56px; }
+  .about-life-heading { display: block; }
+  .about-life-heading p { margin-top: 13px; }
+  .life-collage { display: flex; flex-direction: column; gap: 32px; padding-bottom: 32px; }
+  .life-cutout { max-width: 400px; width: 100%; margin: 0 auto; }
+  .life-cutout .scrap-photo { width: 76%; }
+  .about-learning { display: block; padding: 40px 0; }
+  .skills-list { margin: 30px 0; }
+  .about-next { padding: 12px 0; margin-top: 60px; }
+  .about-next > .paper-botanical { display: none; }
+}
+@media(max-width: 380px) {
+  .notebook-page { padding: 25px 15px; }
+  .notebook-entry,.notebook-final-year { grid-template-columns: 1fr; }
+  .notebook-entry .scrap-photo,.notebook-final-year .scrap-photo { width: 79%; margin: 0 auto; }
+  .second-entry .entry-copy { order: 1; }
+}
