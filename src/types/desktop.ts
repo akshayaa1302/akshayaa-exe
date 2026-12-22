@@ -1,4 +1,4 @@
-export type WindowId = 'welcome' | 'about' | 'projects' | 'experience' | 'life' | 'skills' | 'resume' | 'contact' | 'notes'
+export type WindowId = 'welcome' | 'about' | 'projects' | 'experience' | 'life' | 'skills' | 'resume' | 'contact' | 'notes' | 'music' | 'wallpaper'
 
 export interface WindowBounds {
   x: number

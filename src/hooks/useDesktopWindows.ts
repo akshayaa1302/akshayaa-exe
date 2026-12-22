@@ -30,7 +30,7 @@ export default function useDesktopWindows(workspace: WorkspaceSize) {
       const offset = (current.length % 5) * 24
       const desired = id === 'welcome'
         ? initialWindow.bounds
-        : { x: 255 + offset, y: 65 + offset, width: id === 'notes' ? 385 : 530, height: id === 'notes' ? 300 : 390 }
+        : { x: 255 + offset, y: 65 + offset, width: id === 'notes' ? 460 : id === 'music' ? 400 : 530, height: id === 'notes' ? 420 : id === 'music' ? 340 : 390 }
       return [...current, { id, bounds: fitBounds(desired, workspace), minimized: false, maximized: false }]
     })
   }

@@ -9,9 +9,14 @@ export const shortcuts = [
   { id: 'notes' as const, label: 'Sticky Notes', path: '', description: 'Little reminders to keep close.' },
 ]
 
+export const desktopExtras = [
+  { id: 'music' as const, label: 'Music Player' },
+  { id: 'wallpaper' as const, label: 'Wallpaper' },
+]
+
 export function windowTitle(id: WindowId) {
   if (id === 'welcome') return 'welcome.exe'
-  return shortcuts.find(item => item.id === id)?.label ?? id
+  return [...shortcuts, ...desktopExtras].find(item => item.id === id)?.label ?? id
 }
 
 const previews: Partial<Record<WindowId, string>> = {
@@ -56,13 +61,6 @@ export function WelcomeContent() {
 
 export default function WindowContent({ id }: { id: WindowId }) {
   if (id === 'welcome') return <WelcomeContent />
-  if (id === 'notes') return (
-    <div className="note-content">
-      <p className="desktop-eyebrow">A note to myself</p>
-      <p className="note-handwriting">Keep creating.<br/>Keep growing. ♡</p>
-      <p>Editable sticky notes will arrive in a later phase.</p>
-    </div>
-  )
   const item = shortcuts.find(shortcut => shortcut.id === id)
   if (!item) return null
   return (

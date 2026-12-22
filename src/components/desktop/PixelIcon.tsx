@@ -93,6 +93,24 @@ export default function PixelIcon({ name, className = '' }: { name: IconName; cl
         <path d="M10 11H12V12H13V11H15V14H14V15H13V16H12V15H11V14H10Z" fill={rose}/>
       </>
       break
+    case 'music':
+      artwork = <>
+        <path d="M2 2H22V22H2Z" fill={ink}/>
+        <path d="M4 4H20V20H4Z" fill={lilac}/>
+        <path d="M8 5H16V7H19V17H16V19H8V17H5V7H8Z" fill={ink}/>
+        <path d="M10 9H14V15H10Z" fill={tan}/>
+        <path d="M11 11H13V13H11Z" fill={cream}/>
+      </>
+      break
+    case 'wallpaper':
+      artwork = <>
+        <path d="M2 3H22V19H15V21H9V19H2Z" fill={ink}/>
+        <path d="M4 5H20V17H4Z" fill={sage}/>
+        <path d="M6 7H9V10H6Z" fill={tan}/>
+        <path d="M4 15H7V12H10V9H13V12H16V14H20V17H4Z" fill={cream}/>
+        <path d="M4 15H7V12H10V15H13V17H4Z" fill={ink}/>
+      </>
+      break
     case 'notes':
       artwork = <>
         <path d="M3 3H21V17H19V19H17V21H3Z" fill={ink}/>

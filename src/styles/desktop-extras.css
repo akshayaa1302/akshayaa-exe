@@ -1,0 +1,115 @@
+/* These presets apply to the workspace and preview swatches, never full pages. */
+.wallpaper-sage-grid {
+  background-color: #a5b39a;
+  background-image: radial-gradient(ellipse at 75% 12%,#efebd57a,transparent 62%),linear-gradient(90deg,#25483c09 1px,transparent 1px),linear-gradient(#25483c09 1px,transparent 1px);
+  background-size: auto,32px 32px,32px 32px;
+}
+.wallpaper-cream-paper {
+  background-color: #e8e0cc;
+  background-image: radial-gradient(#73634824 .5px,transparent .8px),linear-gradient(0deg,#25483c10 1px,transparent 1px);
+  background-size: 5px 7px,auto 25px;
+}
+.wallpaper-rose-gingham {
+  background-color: #ddc2c3;
+  background-image: linear-gradient(90deg,#be89932b 50%,transparent 50%),linear-gradient(#be89932b 50%,transparent 50%);
+  background-size: 36px 36px;
+}
+.wallpaper-lilac-stars {
+  background-color: #d0c6df;
+  background-image: radial-gradient(#fff9 1px,transparent 2px),radial-gradient(#fff8 1px,transparent 2px),radial-gradient(ellipse at top,#f2eee366,transparent 70%);
+  background-size: 36px 36px,36px 36px,auto;
+  background-position: 0 0,18px 18px,0 0;
+}
+.wallpaper-forest-check {
+  background-color: #25483c;
+  background-image: linear-gradient(90deg,#a5b39a13 50%,transparent 50%),linear-gradient(#a5b39a13 50%,transparent 50%);
+  background-size: 28px 28px;
+}
+.wallpaper-forest-check.desktop-workspace .desktop-shortcuts button,.wallpaper-forest-check .wallpaper-mark,
+.wallpaper-forest-check .pixel-cat,.wallpaper-forest-check .mobile-launcher-top,.wallpaper-forest-check .mobile-shortcuts { color: #f2eee3; }
+.wallpaper-forest-check.desktop-workspace .desktop-shortcuts button:hover { background: #f2eee32d; border-color: #f2eee380; }
+.wallpaper-forest-check.desktop-workspace::after { border-color: #f2eee335; }
+.wallpaper-forest-check .desktop-shortcuts button:focus-visible,.wallpaper-forest-check .mobile-shortcuts a:focus-visible,.wallpaper-forest-check .mobile-shortcuts button:focus-visible,.wallpaper-forest-check .pixel-cat:focus-visible { outline-color: #f2eee3; }
+.wallpaper-forest-check .mobile-extra { color: #25483c; }
+.desktop-tray { display: flex; gap: 3px; flex: none; }
+.desktop-tray button { display: grid; place-items: center; border: 1px solid #a5b39a; width: 34px; height: 32px; background: #e7e7d7; }
+.desktop-tray button:hover { background: #c8d0b9; }
+.desktop-tray button.tray-playing { border-color: #25483c; background: #c9a1a6; }
+.desktop-tray svg { width: 23px; height: 23px; }
+
+/* Local notes. */
+.sticky-tan { background: #e9d6a9; }
+.sticky-rose { background: #e9c8cc; }
+.sticky-sage { background: #d4dfc4; }
+.sticky-lilac { background: #ded2e9; }
+.desktop-paper-note strong { white-space: pre-wrap; overflow-wrap: anywhere; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; font-size: 24px; }
+.sticky-app { padding: 15px; min-height: 100%; }
+.sticky-app-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.sticky-app-toolbar p { font-size: 12px; }
+.sticky-app-toolbar .retro-action:disabled { opacity: .45; cursor: not-allowed; }
+.sticky-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,170px),1fr)); gap: 12px; align-items: start; }
+.sticky-editor { border: 1px solid #89745960; padding: 9px; box-shadow: 2px 3px 0 #25483c15; }
+.sticky-editor textarea { font: 500 24px/1.15 "Caveat",cursive; width: 100%; min-height: 102px; resize: vertical; color: #25483c; background: transparent; padding: 4px; display: block; border: 1px solid transparent; }
+.sticky-editor textarea:focus { border-color: #25483c50; }
+.sticky-editor-footer { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.sticky-colors { display: flex; gap: 5px; }
+.sticky-swatch { width: 22px; height: 22px; border: 1px solid #25483c55; }
+.sticky-swatch[aria-pressed="true"] { outline: 2px solid #25483c; outline-offset: 1px; }
+.sticky-delete { width: 29px; height: 29px; display: grid; place-items: center; border: 1px solid transparent; }
+.sticky-delete:hover { border-color: #25483c80; background: #ffffff35; }
+.sticky-empty { font: 500 26px/1.1 "Caveat",cursive; padding: 15px 0; }
+
+/* Settings. */
+.wallpaper-app { padding: 18px; }
+.wallpaper-app > p { font-size: 14px; margin-bottom: 15px; line-height: 1.5; }
+.wallpaper-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.wallpaper-option { padding: 6px; border: 1px solid #a5b39a; text-align: left; display: flex; flex-direction: column; gap: 4px; }
+.wallpaper-selected { outline: 2px solid #25483c; outline-offset: 1px; background: #a5b39a25; }
+.wallpaper-swatch { width: 100%; aspect-ratio: 16/8; border: 1px solid #25483c45; }
+.wallpaper-option strong { font: 500 15px/1.2 "Pixelify Sans",monospace; }
+.wallpaper-option > span:last-child { font-size: 11px; line-height: 1.3; }
+
+/* Audio player. */
+.music-app { padding: 20px; }
+.music-track { display: flex; align-items: center; gap: 15px; margin-bottom: 19px; }
+.music-track h3 { font: 600 31px/1 "Cormorant Garamond",Georgia,serif; margin: 0 0 5px; }
+.music-track p { font-size: 12px; }
+.music-record {
+  width: 77px; height: 77px; border-radius: 50%; flex: none;
+  border: 1px solid #25483c; display: grid; place-items: center;
+  background: repeating-radial-gradient(circle,#25483c 0 2px,#3c5144 2px 3px);
+}
+.music-record span { width: 27px; height: 27px; border-radius: 50%; border: 1px solid #c4a477; background: radial-gradient(circle,#25483c 0 2px,#c9a1a6 3px 100%); position: relative; }
+.music-record span::after { content: ''; position: absolute; width: 2px; height: 7px; background: #f2eee3; top: 3px; left: 12px; }
+.music-progress { display: flex; flex-direction: column; gap: 4px; }
+.music-progress input,.music-volume input { margin: 0; width: 100%; accent-color: #25483c; }
+.music-progress > div { display: flex; justify-content: space-between; font: 500 13px/1 "Pixelify Sans",monospace; }
+.music-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 16px 0; }
+.music-controls .retro-action[aria-pressed="true"] { background: #a5b39a55; }
+.music-volume { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+.music-volume input { flex: 1; min-width: 0; }
+.music-error { font-size: 12px; line-height: 1.3; margin-top: 10px; }
+.mobile-extra { max-width: 600px; margin: 0 auto; background: #f2eee3; border: 2px solid #25483c; box-shadow: 3px 3px 0 #25483c30; }
+.mobile-extra h2 { font: 500 19px/1.1 "Pixelify Sans",monospace; color: #f2eee3; background: #25483c; padding: 10px 12px; margin: 0; }
+
+/* Original interactive pixel cat. Reduced-motion users keep a stationary cat. */
+.desktop-cat-position { position: absolute; left: 26%; bottom: 17px; z-index: 1; }
+.pixel-cat { display: flex; flex-direction: column; align-items: center; background: transparent; border: 0; padding: 0 4px; color: #25483c; font: 500 14px/1 "Pixelify Sans",monospace; }
+.pixel-cat svg { display: block; width: 112px; height: 84px; overflow: visible; }
+.pixel-cat-heart { opacity: 0; }
+.cat-happy .pixel-cat-heart { opacity: 1; }
+.pixel-cat-tail { transform-origin: 46px 37px; }
+.pixel-cat-eyes { transform-origin: center; transform-box: fill-box; }
+.mobile-launcher-top .pixel-cat { margin-left: auto; }
+.mobile-launcher-top .pixel-cat svg { width: 63px; height: 48px; }
+.mobile-launcher-top .pixel-cat span { font-size: 11px; }
+@media(prefers-reduced-motion: no-preference) {
+  .pixel-cat-tail { animation: cat-sway 2.6s ease-in-out infinite; }
+  .pixel-cat-eyes { animation: cat-blink 3.7s infinite; }
+  .cat-happy .pixel-cat-body { animation: cat-hop .35s ease-in-out 2; }
+  .record-playing { animation: record-spin 3s linear infinite; }
+  @keyframes cat-sway { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(7deg); } }
+  @keyframes cat-blink { 0%,92%,100% { transform: scaleY(1); } 95%,97% { transform: scaleY(.12); } }
+  @keyframes cat-hop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  @keyframes record-spin { to { transform: rotate(360deg); } }
+}
