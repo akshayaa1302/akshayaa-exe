@@ -14,7 +14,7 @@ export function fitBounds(bounds: WindowBounds, workspace: WorkspaceSize): Windo
 
 const initialWindow: DesktopWindowState = {
   id: 'welcome',
-  bounds: { x: 245, y: 58, width: 610, height: 428 },
+  bounds: { x: 218, y: 102, width: 650, height: 395 },
   minimized: false,
   maximized: false,
 }

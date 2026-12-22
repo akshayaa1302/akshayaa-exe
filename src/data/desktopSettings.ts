@@ -1,5 +1,6 @@
 export const wallpapers = [
-  { id: 'sage-grid', label: 'Sage notebook', description: 'Soft green grid paper' },
+  { id: 'sage-grid', label: 'Botanical scrapbook', description: 'Pressed flowers and vintage paper' },
+  { id: 'sage-notebook', label: 'Sage notebook', description: 'Soft green grid paper' },
   { id: 'cream-paper', label: 'Cream paper', description: 'Warm vintage paper' },
   { id: 'rose-gingham', label: 'Dusty rose', description: 'Pink gingham' },
   { id: 'lilac-stars', label: 'Lilac skies', description: 'Muted lilac and subtle dots' },

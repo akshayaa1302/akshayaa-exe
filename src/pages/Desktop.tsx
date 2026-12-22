@@ -15,6 +15,7 @@ import { initialNotes, isNotes, isWallpaper, type StickyNote, type WallpaperId }
 import type { WorkspaceSize, WindowId } from '../types/desktop'
 import '../styles/desktop.css'
 import '../styles/desktop-extras.css'
+import '../styles/desktop-polish.css'
 
 const smallScreen = '(max-width: 899px), (max-height: 579px)'
 type ExtraId = 'notes' | 'music' | 'wallpaper'
@@ -89,9 +90,20 @@ export default function Desktop() {
       ) : (
         <main className="retro-desktop" aria-label="Akshayaa's desktop">
           <div className={`desktop-workspace wallpaper-${wallpaper}`} ref={workspaceRef}>
-            <div className="wallpaper-mark" aria-hidden="true">
-              <span>akshayaa.exe</span><i>retro on the outside,<br/>scrapbook at heart.</i>
-            </div>
+            <header className="desktop-topline">
+              <div className="desktop-brand">
+                <span>akshayaa.exe</span>
+                <i>my little digital world</i>
+              </div>
+              <div className="desktop-quick-apps" aria-label="Desktop settings">
+                {desktopExtras.map(item => (
+                  <button key={item.id} type="button" onClick={() => manager.open(item.id)}>
+                    <PixelIcon name={item.id}/><span>{item.label}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="desktop-cat-position"><PixelCat/></div>
+            </header>
             <nav className="desktop-shortcuts" aria-label="Desktop shortcuts">
               {shortcuts.map(item => (
                 <button type="button" key={item.id} onClick={() => manager.open(item.id)}>
@@ -102,11 +114,16 @@ export default function Desktop() {
                 <PixelIcon name="welcome"/><span>Welcome</span>
               </button>
             </nav>
-            <button className={`desktop-paper-note sticky-${notes[0]?.color ?? 'tan'}`} type="button" onClick={() => manager.open('notes')} aria-label="Open sticky notes">
-              <span>little reminder ♡</span>
-              <strong>{notes[0]?.text || 'Add a little note…'}</strong>
-            </button>
-            <div className="desktop-cat-position"><PixelCat/></div>
+            <aside className="desktop-scraps" aria-label="Desktop scrapbook">
+              <button className={`desktop-paper-note sticky-${notes[0]?.color ?? 'tan'}`} type="button" onClick={() => manager.open('notes')} aria-label="Open sticky notes">
+                <span>little reminder ♡</span>
+                <strong>{notes[0]?.text || 'Add a little note…'}</strong>
+              </button>
+              <Link className="desktop-scrapbook-link" to="/life">
+                <PixelIcon name="life"/>
+                <span>My Life<small>open my scrapbook ↗</small></span>
+              </Link>
+            </aside>
             {manager.windows.map((item, index) => (
               <RetroWindow key={item.id} window={item} workspace={workspace}
                 title={windowTitle(item.id)} active={manager.activeId === item.id} stack={index}
